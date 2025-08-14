@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Event Registration Confirmation</title>
+    <!-- Preload background image for instant loading -->
+    <link rel="preload" href="attached_assets/surface-with-abstract-watercolor-paint_1755186737413.jpg" as="image">
+    <style type="text/css">
+        /* Reset for better email client compatibility */
+        * {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        /* Background image preload and fallback for email clients */
+        .background-wrapper {
+            background: linear-gradient(to bottom left, #d4af37, #f7e98e, #b8860b, #daa520), url('attached_assets/surface-with-abstract-watercolor-paint_1755186737413.jpg');
+            background-size: cover, cover;
+            background-position: center, center;
+            background-repeat: no-repeat, no-repeat;
+            background-blend-mode: multiply;
+        }
+        
+        /* Preload background image */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            background-image: url('attached_assets/surface-with-abstract-watercolor-paint_1755186737413.jpg');
+        }
+        
+        @media only screen and (max-width: 600px) {
+            .main-container {
+                width: calc(100% - 30px) !important;
+                margin: 0 15px !important;
+                border-radius: 18px !important;
+            }
+            .content-padding {
+                padding: 35px 25px 30px 25px !important;
+            }
+            .main-heading {
+                font-size: 38px !important;
+                letter-spacing: 2.5px !important;
+                margin-bottom: 22px !important;
+                line-height: 1.1 !important;
+            }
+            .sub-heading {
+                font-size: 20px !important;
+                margin-bottom: 12px !important;
+                letter-spacing: 1.2px !important;
+            }
+            .event-name {
+                font-size: 22px !important;
+                margin-bottom: 22px !important;
+                letter-spacing: 1.2px !important;
+            }
+            .section-title {
+                font-size: 17px !important;
+                letter-spacing: 1.5px !important;
+                margin-bottom: 28px !important;
+            }
+            .body-padding {
+                padding: 0 25px 30px 25px !important;
+            }
+            .body-text {
+                font-size: 15px !important;
+                line-height: 1.6 !important;
+            }
+            .social-padding {
+                padding: 25px 25px !important;
+            }
+            .social-icon {
+                width: 40px !important;
+                height: 40px !important;
+                line-height: 34px !important;
+                margin: 0 8px !important;
+            }
+            .social-svg {
+                width: 19px !important;
+                height: 19px !important;
+            }
+        }
+        
+        @media only screen and (max-width: 480px) {
+            .main-container {
+                width: calc(100% - 20px) !important;
+                margin: 0 10px !important;
+                border-radius: 15px !important;
+            }
+            .content-padding {
+                padding: 28px 18px 24px 18px !important;
+            }
+            .main-heading {
+                font-size: 32px !important;
+                letter-spacing: 1.8px !important;
+                line-height: 1.1 !important;
+            }
+            .sub-heading {
+                font-size: 18px !important;
+                letter-spacing: 1px !important;
+            }
+            .event-name {
+                font-size: 19px !important;
+                letter-spacing: 1px !important;
+            }
+            .section-title {
+                font-size: 15px !important;
+                letter-spacing: 1.2px !important;
+            }
+            .body-padding {
+                padding: 0 18px 24px 18px !important;
+            }
+            .body-text {
+                font-size: 14px !important;
+                line-height: 1.5 !important;
+            }
+            .social-padding {
+                padding: 20px 18px !important;
+            }
+            .social-icon {
+                width: 38px !important;
+                height: 38px !important;
+                line-height: 32px !important;
+                margin: 0 6px !important;
+            }
+            .social-svg {
+                width: 17px !important;
+                height: 17px !important;
+            }
+        }
+        
+        /* Scenario buttons styling */
+        .scenario-controls {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .scenario-btn {
+            background: none;
+            border: none;
+            color: #b8860b;
+            font-family: 'Times New Roman', serif;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scenario-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(218, 165, 32, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .scenario-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .scenario-btn:hover {
+            color: #d4af37;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+        }
+        
+        .scenario-btn.active {
+            color: #d4af37;
+            font-weight: 900;
+            text-shadow: 1px 1px 3px rgba(212, 175, 55, 0.3);
+            border-bottom: 3px solid #d4af37;
+        }
+        
+        .scenario-btn.active::before {
+            opacity: 0.15;
+        }
+        
+        @media only screen and (max-width: 768px) {
+            .scenario-controls {
+                position: static;
+                transform: none;
+                margin: 15px auto;
+                padding: 12px 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                border-radius: 12px;
+            }
+            .scenario-btn {
+                font-size: 11px;
+                padding: 8px 12px;
+                letter-spacing: 0.5px;
+            }
+        }
+        
+        @media only screen and (max-width: 480px) {
+            .scenario-controls {
+                margin: 10px;
+                padding: 10px 12px;
+                gap: 8px;
+                border-radius: 10px;
+            }
+            .scenario-btn {
+                font-size: 10px;
+                padding: 6px 10px;
+                letter-spacing: 0.4px;
+            }
+        }
+    </style>
+    <script>
+        // Preload background image for instant display
+        const img = new Image();
+        img.src = 'attached_assets/surface-with-abstract-watercolor-paint_1755186737413.jpg';
+        
+        // Email template scenarios
+        const emailScenarios = {
+            welcome: {
+                title: "CONFIRMED!",
+                subtitle: "WELCOME TO",
+                eventName: "{{event_name}}",
+                sectionTitle: "REGISTRATION CONFIRMED",
+                greeting: "Hi <strong style='color: #b8860b;'>{{name}}</strong>,",
+                content: "Welcome to <strong style='color: #b8860b;'>{{event_name}}</strong>! Your registration is confirmed, and we're excited to have you on board.",
+                additionalInfo: "We'll notify you once your personalized itinerary is ready. If you have any questions in the meantime, feel free to reach out.",
+                signature: "The {{event_name}} Team"
+            },
+            assignment: {
+                title: "READY!",
+                subtitle: "YOUR ITINERARY IS",
+                eventName: "{{event_name}}",
+                sectionTitle: "ASSIGNMENT READY",
+                greeting: "Hi <strong style='color: #b8860b;'>{{name}}</strong>,",
+                content: "Great news! Your personalized itinerary for <strong style='color: #b8860b;'>{{event_name}}</strong> is now ready and waiting for you.",
+                additionalInfo: "Access your complete schedule, venue details, and important updates through your personalized dashboard. Everything you need is organized and ready to go!",
+                signature: "The {{event_name}} Planning Team"
+            },
+            activity: {
+                title: "UPDATED!",
+                subtitle: "ACTIVITY SCHEDULE",
+                eventName: "{{event_name}}",
+                sectionTitle: "SCHEDULE CHANGES",
+                greeting: "Hi <strong style='color: #b8860b;'>{{name}}</strong>,",
+                content: "We've made some important updates to your <strong style='color: #b8860b;'>{{event_name}}</strong> schedule that you should know about.",
+                additionalInfo: "Please review the changes in your dashboard to ensure you don't miss any important activities. We apologize for any inconvenience and appreciate your flexibility.",
+                signature: "The {{event_name}} Coordination Team"
+            },
+            announcement: {
+                title: "IMPORTANT!",
+                subtitle: "GENERAL ANNOUNCEMENT",
+                eventName: "{{event_name}}",
+                sectionTitle: "BROADCAST MESSAGE",
+                greeting: "Hi <strong style='color: #b8860b;'>{{name}}</strong>,",
+                content: "We have an important announcement regarding <strong style='color: #b8860b;'>{{event_name}}</strong> that affects all participants.",
+                additionalInfo: "Please read this message carefully and take any necessary actions mentioned. For questions or concerns, don't hesitate to contact our support team.",
+                signature: "The {{event_name}} Management Team"
+            },
+            magiclink: {
+                title: "ACCESS!",
+                subtitle: "SECURE LOGIN FOR",
+                eventName: "{{event_name}}",
+                sectionTitle: "MAGIC LINK AUTHENTICATION",
+                greeting: "Hi <strong style='color: #b8860b;'>{{name}}</strong>,",
+                content: "Click the secure link below to instantly access your <strong style='color: #b8860b;'>{{event_name}}</strong> account without entering a password.",
+                additionalInfo: "This link is valid for 15 minutes and can only be used once for security. If you didn't request this login, please ignore this email.",
+                signature: "The {{event_name}} Security Team"
+            }
+        };
+        
+        function updateTemplate(scenario) {
+            const data = emailScenarios[scenario];
+            if (!data) return;
+            
+            // Update main heading
+            document.querySelector('.main-heading').textContent = data.title;
+            
+            // Update subheading
+            document.querySelector('.sub-heading').textContent = data.subtitle;
+            
+            // Update event name
+            document.querySelector('.event-name').textContent = data.eventName;
+            
+            // Update section title
+            document.querySelector('.section-title').textContent = data.sectionTitle;
+            
+            // Update greeting
+            document.querySelector('.greeting').innerHTML = data.greeting;
+            
+            // Update main content
+            document.querySelector('.main-content').innerHTML = data.content;
+            
+            // Update additional info
+            document.querySelector('.additional-info').innerHTML = data.additionalInfo;
+            
+            // Update signature
+            document.querySelector('.signature-team').innerHTML = data.signature;
+            
+            // Update active button state
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-scenario="${scenario}"]`).classList.add('active');
+        }
+        
+        // Initialize with welcome scenario when page loads
+        window.addEventListener('load', function() {
+            updateTemplate('welcome');
+        });
+    </script>
+</head>
+<body style="margin: 0; padding: 0; background: linear-gradient(to bottom left, #d4af37, #f7e98e, #b8860b, #daa520); font-family: Arial, sans-serif; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
+    
+    <!-- Scenario Control Buttons -->
+    <div class="scenario-controls">
+        <button class="scenario-btn active" data-scenario="welcome" onclick="updateTemplate('welcome')">Welcome</button>
+        <button class="scenario-btn" data-scenario="assignment" onclick="updateTemplate('assignment')">Assignment</button>
+        <button class="scenario-btn" data-scenario="activity" onclick="updateTemplate('activity')">Activity</button>
+        <button class="scenario-btn" data-scenario="announcement" onclick="updateTemplate('announcement')">Announcement</button>
+        <button class="scenario-btn" data-scenario="magiclink" onclick="updateTemplate('magiclink')">Magic Link</button>
+    </div>
+    
+    <!-- Wrapper table for full width background -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="background-wrapper" style="margin: 0; padding: 0; background: linear-gradient(to bottom left, #d4af37, #f7e98e, #b8860b, #daa520), url('attached_assets/surface-with-abstract-watercolor-paint_1755186737413.jpg'); background-size: cover, cover; background-position: center, center; background-repeat: no-repeat, no-repeat; background-blend-mode: multiply; min-height: 100vh; position: relative;">
+        <tr>
+            <td align="center" style="padding: 120px 20px; position: relative;">
+                <!-- Golden overlay for depth -->
+                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom left, rgba(212, 175, 55, 0.4) 0%, rgba(247, 233, 142, 0.3) 30%, rgba(184, 134, 11, 0.5) 70%, rgba(218, 165, 32, 0.4) 100%); pointer-events: none;"></div>
+                
+                <!-- Main container -->
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" class="main-container" style="max-width: 600px; width: 100%; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); border-radius: 25px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 10px 30px rgba(212, 175, 55, 0.1); overflow: hidden; position: relative; z-index: 1; border: 1px solid rgba(212, 175, 55, 0.2);">
+                    <tr>
+                        <td style="padding: 0;">
+                            <!-- Golden pattern overlay -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: linear-gradient(45deg, rgba(212, 175, 55, 0.08) 0%, rgba(218, 165, 32, 0.03) 50%, rgba(184, 134, 11, 0.08) 100%); border-top: 5px solid #d4af37; position: relative;">
+                                <!-- Subtle texture overlay -->
+                                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%); pointer-events: none;"></div>
+                                <tr>
+                                    <td class="content-padding" style="padding: 50px 40px 40px 40px; text-align: center; position: relative; z-index: 2;">
+                                        <!-- Main heading -->
+                                        <h1 class="main-heading" style="margin: 0 0 30px 0; font-family: 'Times New Roman', Times, serif; font-size: 52px; font-weight: bold; color: #1a1a1a; letter-spacing: 4px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.3), 1px 1px 2px rgba(0, 0, 0, 0.1);">
+                                            CONFIRMED!
+                                        </h1>
+                                        
+                                        <!-- Welcome subheader -->
+                                        <h2 class="sub-heading" style="margin: 0 0 15px 0; font-family: 'Times New Roman', Times, serif; font-size: 26px; font-weight: normal; color: #2c2c2c; letter-spacing: 1.5px; text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.2);">
+                                            WELCOME TO
+                                        </h2>
+                                        
+                                        <!-- Event name -->
+                                        <h2 class="event-name" style="margin: 0 0 30px 0; font-family: 'Times New Roman', Times, serif; font-size: 28px; font-weight: bold; color: #b8860b; letter-spacing: 1.5px; text-transform: uppercase; text-shadow: 1px 1px 3px rgba(212, 175, 55, 0.4);">
+                                            {{event_name}}
+                                        </h2>
+                                        
+                                        <!-- Registration confirmed section -->
+                                        <h3 class="section-title" style="margin: 0 0 40px 0; font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: bold; color: #2c2c2c; letter-spacing: 2.5px; text-transform: uppercase; text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.2);">
+                                            REGISTRATION CONFIRMED
+                                        </h3>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <!-- Content section -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                                <tr>
+                                    <td class="body-padding" style="padding: 0 40px 40px 40px; text-align: center;">
+                                        <!-- Greeting -->
+                                        <p class="body-text greeting" style="margin: 0 0 22px 0; font-family: 'Georgia', 'Times New Roman', serif; font-size: 19px; font-weight: normal; color: #1a1a1a; line-height: 1.7; text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.1);">
+                                            Hi <strong style="color: #b8860b;">{{name}}</strong>,
+                                        </p>
+                                        
+                                        <!-- Main message -->
+                                        <p class="body-text main-content" style="margin: 0 0 22px 0; font-family: 'Georgia', 'Times New Roman', serif; font-size: 17px; font-weight: normal; color: #2c2c2c; line-height: 1.7; max-width: 480px; margin-left: auto; margin-right: auto; text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.05);">
+                                            Welcome to <strong style="color: #b8860b;">{{event_name}}</strong>! Your registration is confirmed, and we're excited to have you on board.
+                                        </p>
+                                        
+                                        <!-- Itinerary message -->
+                                        <p class="body-text additional-info" style="margin: 0 0 45px 0; font-family: 'Georgia', 'Times New Roman', serif; font-size: 17px; font-weight: normal; color: #2c2c2c; line-height: 1.7; max-width: 480px; margin-left: auto; margin-right: auto; text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.05);">
+                                            We'll notify you once your personalized itinerary is ready. If you have any questions in the meantime, feel free to reach out.
+                                        </p>
+                                        
+                                        <!-- Signature -->
+                                        <p class="body-text" style="margin: 0 0 12px 0; font-family: 'Georgia', 'Times New Roman', serif; font-size: 17px; font-weight: normal; color: #2c2c2c; line-height: 1.7; text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.05);">
+                                            Best regards,
+                                        </p>
+                                        <p class="body-text signature-team" style="margin: 0 0 45px 0; font-family: 'Georgia', 'Times New Roman', serif; font-size: 17px; font-weight: bold; color: #b8860b; line-height: 1.7; text-shadow: 1px 1px 3px rgba(212, 175, 55, 0.2);">
+                                            The {{event_name}} Team
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <!-- Social media section -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: linear-gradient(45deg, rgba(212, 175, 55, 0.08) 0%, rgba(218, 165, 32, 0.04) 100%); border-top: 2px solid rgba(212, 175, 55, 0.3);">
+                                <tr>
+                                    <td class="social-padding" style="padding: 35px 40px; text-align: center;">
+                                        <!-- Social icons -->
+                                        <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;">
+                                            <tr>
+                                                <!-- Twitter -->
+                                                <td style="padding: 0 12px;">
+                                                    <a href="#" class="social-icon" style="text-decoration: none; display: inline-block; width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.9) 100%); border: 3px solid #d4af37; text-align: center; line-height: 39px; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2); transition: transform 0.2s ease;">
+                                                        <svg class="social-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;">
+                                                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="#b8860b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </a>
+                                                </td>
+                                                
+                                                <!-- Facebook -->
+                                                <td style="padding: 0 12px;">
+                                                    <a href="#" class="social-icon" style="text-decoration: none; display: inline-block; width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.9) 100%); border: 3px solid #d4af37; text-align: center; line-height: 39px; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2); transition: transform 0.2s ease;">
+                                                        <svg class="social-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;">
+                                                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="#b8860b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </a>
+                                                </td>
+                                                
+                                                <!-- Instagram -->
+                                                <td style="padding: 0 12px;">
+                                                    <a href="#" class="social-icon" style="text-decoration: none; display: inline-block; width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.9) 100%); border: 3px solid #d4af37; text-align: center; line-height: 39px; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2); transition: transform 0.2s ease;">
+                                                        <svg class="social-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;">
+                                                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="#b8860b" stroke-width="2.2"/>
+                                                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="#b8860b" stroke-width="2.2"/>
+                                                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#b8860b" stroke-width="2.2"/>
+                                                        </svg>
+                                                    </a>
+                                                </td>
+                                                
+                                                <!-- LinkedIn -->
+                                                <td style="padding: 0 12px;">
+                                                    <a href="#" class="social-icon" style="text-decoration: none; display: inline-block; width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.9) 100%); border: 3px solid #d4af37; text-align: center; line-height: 39px; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2); transition: transform 0.2s ease;">
+                                                        <svg class="social-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;">
+                                                            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" stroke="#b8860b" stroke-width="2.2"/>
+                                                            <rect x="2" y="9" width="4" height="12" stroke="#b8860b" stroke-width="2.2"/>
+                                                            <circle cx="4" cy="4" r="2" stroke="#b8860b" stroke-width="2.2"/>
+                                                        </svg>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                
+                <!-- Footer spacer -->
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td style="padding: 20px 0;">
+                            <!-- Empty spacer -->
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
